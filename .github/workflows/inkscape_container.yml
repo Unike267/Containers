@@ -1,0 +1,52 @@
+name: Inkscape-Container
+
+on:
+  push:
+
+env:
+  REGISTRY_USER: unike267
+  REGISTRY_PASSWORD: ${{ github.token }}
+  IMAGE_REGISTRY: ghcr.io/unike267
+
+permissions: write-all
+
+jobs:
+
+  inkscape_container:
+    runs-on: ubuntu-latest
+    
+    steps:
+
+      - name: '🧰 Checkout'
+        uses: actions/checkout@v4
+
+      - name: '⛴️ Build container'
+        run: podman build -t ghcr.io/unike267/containers/inkscape --target build - < .github/inkscape.containerfile
+
+      - name: '🔑 Login to ghcr.io'
+        run: echo $REGISTRY_PASSWORD | podman login $IMAGE_REGISTRY -u $REGISTRY_USER --password-stdin
+      
+      - name: '🛰️ Push image to ghcr.io'
+        run: podman push ghcr.io/unike267/containers/inkscape
+
+      - name: '🔐 Logout of ghcr.io'
+        run: podman logout $IMAGE_REGISTRY
+
+  inkscape_test:
+    runs-on: ubuntu-latest
+    needs: inkscape_container
+
+    steps:
+
+      - name: '🧰 Checkout'
+        uses: actions/checkout@v4
+
+      - uses: docker://ghcr.io/unike267/containers/inkscape:latest
+        with:
+          args: inkscape --export-type=pdf --export-filename=test_diagram.pdf ./test/inkscape/test_diagram.svg
+      
+      - name: '📤 Upload artifact'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf_output
+          path: test_diagram.pdf

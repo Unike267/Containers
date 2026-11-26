@@ -35,7 +35,7 @@ ghdl -m --workdir=build --work=neorv32 neorv32_test_setup_bootloader
 
 echo "Synthesis with yosys and ghdl as module"
 
-yosys -m ghdl -p 'ghdl --workdir=build --work=neorv32 neorv32_test_setup_bootloader; synth_xilinx -nodsp -nolutram -flatten -abc9 -arch xc7 -top neorv32_test_setup_bootloader; write_json neorv32_test_setup_bootloader.json' 
+yosys -m ghdl -p 'ghdl --workdir=build --work=neorv32 neorv32_test_setup_bootloader; hierarchy -top neorv32_test_setup_bootloader; flatten -noscopeinfo; synth_xilinx -nodsp -nolutram -abc9 -arch xc7 -top neorv32_test_setup_bootloader; write_json neorv32_test_setup_bootloader.json' 
 
 if [[ $Arty == '35t' ]]; then
   echo "Place and route"

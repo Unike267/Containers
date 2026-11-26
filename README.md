@@ -21,3 +21,6 @@ The **goal** of this repository is to build 🔨 and push 📤 containers in con
 - `ghcr.io/unike267/containers/schemdraw:latest`
     - This container has the drawing tool [schemdraw](https://github.com/cdelker/schemdraw).
 
+- `ghcr.io/unike267/containers/inkscape:latest`
+    - This container has the vector graphics editor [Inkscape](https://inkscape.org/), used from the command line to export SVG images to PDF.
+
